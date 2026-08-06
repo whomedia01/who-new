@@ -68,8 +68,43 @@
   background: #dc2626;
 }
 
+/* Diamond Shimmer Keyframes */
+@keyframes diamond-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  30%, 100% {
+    transform: translateX(250%) skewX(-25deg);
+  }
+}
+
+.animate-diamond-shimmer {
+  animation: diamond-shimmer 3.5s ease infinite;
+}
+
+.animate-light-sweep {
+  animation: light-sweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Glow effects */
 .logo-glow-dark {
   filter: drop-shadow(0 0 12px rgba(230, 57, 70, 0.4));
 }
+
+.diamond-glow {
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 28px rgba(186, 230, 253, 0.4));
+}
+
 

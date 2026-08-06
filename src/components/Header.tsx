@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, Mail, ChevronRight, Globe } from 'lucide-react';
+import { Menu, X, Phone, Mail, ChevronRight, Globe, Gem, Sparkles } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
 interface HeaderProps {
@@ -83,16 +83,31 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, lang: externalLang =
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo with Diamond Effect & Subtitle */}
           <button 
             id="nav-logo"
             onClick={() => scrollTo('about')} 
-            className="flex items-center space-x-2 text-left group"
+            className="flex items-center gap-2.5 text-left group focus:outline-none"
           >
-            <span className="text-2xl sm:text-3xl font-black tracking-tight font-sans">
-              <span className={isScrolled ? 'text-slate-900' : 'text-white'}>HOO</span>
-              <span className="text-red-600">MEDIA</span>
-            </span>
+            <div className="relative flex items-center justify-center p-1.5 rounded-xl bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 border border-sky-400/30 shadow-[0_0_12px_rgba(56,189,248,0.3)]">
+              <Gem className="w-5 h-5 text-cyan-300 animate-pulse drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
+            </div>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xl sm:text-2xl font-black tracking-tight font-sans">
+                  <span className={isScrolled ? 'text-slate-900' : 'text-white'}>HOO</span>
+                  <span className="text-red-600">MEDIA</span>
+                </span>
+                <span className="text-[11px] font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-400 animate-diamond-shimmer bg-[length:200%_auto]">
+                  후미디어
+                </span>
+              </div>
+              <span className={`text-[10px] sm:text-[11px] font-medium tracking-tight line-clamp-1 transition-colors ${
+                isScrolled ? 'text-slate-500' : 'text-sky-200/90'
+              }`}>
+                스마트한 교육과 미디어를 완성하는 전문가 그룹
+              </span>
+            </div>
           </button>
 
           {/* Desktop Nav */}

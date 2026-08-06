@@ -10,6 +10,72 @@ export const PORTFOLIO_CATEGORIES: { id: PortfolioCategory; name: string; count?
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
+    id: 'cF7i6m9apsE',
+    title: '후미디어 시그니처 4K 미디어 프로덕션',
+    cat: 'production',
+    tag: 'HOOMEDIA 시그니처',
+    label: '4K 프로덕션',
+    duration: '03:15',
+    year: '2024',
+    description: '(주)후미디어 최첨단 4K 스튜디오 및 스마트 멀티미디어 교육 콘텐츠 프로덕션 대표 영상',
+    imageUrl: 'https://img.youtube.com/vi/cF7i6m9apsE/hqdefault.jpg'
+  },
+  {
+    id: '4cnYAzIvagw',
+    title: '스마트 에듀테크 이러닝 콘텐츠',
+    cat: 'edu',
+    tag: '스마트에듀',
+    label: '이러닝개발',
+    duration: '04:20',
+    year: '2024',
+    description: '교수 설계 기반 맞춤형 인터랙티브 이러닝 강좌 및 에듀테크 콘텐츠 개발',
+    imageUrl: 'https://img.youtube.com/vi/4cnYAzIvagw/hqdefault.jpg'
+  },
+  {
+    id: 'nzSjVbxNrnc',
+    title: '후미디어 메인 브랜드 필름',
+    cat: 'production',
+    tag: '브랜드필름',
+    label: '메인프로덕션',
+    duration: '02:45',
+    year: '2024',
+    description: '스마트한 교육과 미디어를 완성하는 전문가 그룹 (주)후미디어 메인 시그니처 영상',
+    imageUrl: 'https://img.youtube.com/vi/nzSjVbxNrnc/hqdefault.jpg'
+  },
+  {
+    id: 'nfu4SaWjz90',
+    title: '4K 전자칠판 & 크로마키 수험강의',
+    cat: 'production',
+    tag: '전자칠판',
+    label: '스마트스튜디오',
+    duration: '03:50',
+    year: '2024',
+    description: '86인치 UHD 전자칠판 및 가상 크로마키 시스템 결합 고품질 수험/기업 강좌',
+    imageUrl: 'https://img.youtube.com/vi/nfu4SaWjz90/hqdefault.jpg'
+  },
+  {
+    id: 'DIdduzeub5U',
+    title: '후캠퍼스 직무교육 & 미디어 마케팅',
+    cat: 'hucampus',
+    tag: '후캠퍼스',
+    label: '직무교육',
+    duration: '03:30',
+    year: '2024',
+    description: '후캠퍼스 평생교육원 직무 교육 과정 및 한국AI교육신문 디지털 미디어 PR 솔루션',
+    imageUrl: 'https://img.youtube.com/vi/DIdduzeub5U/hqdefault.jpg'
+  },
+  {
+    id: 'PAvJORGcUTU',
+    title: '기업 & 기관 맞춤형 교육 컨설팅',
+    cat: 'edu',
+    tag: '교육컨설팅',
+    label: '원스톱솔루션',
+    duration: '04:00',
+    year: '2024',
+    description: '기획부터 제작, LMS 연계, 홍보 마케팅까지 기업 및 대학 대상 원스톱 미디어 솔루션',
+    imageUrl: 'https://img.youtube.com/vi/PAvJORGcUTU/hqdefault.jpg'
+  },
+  {
     id: '0kHSItVXKOU',
     title: '능률 고등 영어',
     cat: 'edu',

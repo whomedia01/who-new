@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { KEYWORDS } from '../data/portfolioData';
-import { Play, ChevronDown, Video, Sparkles } from 'lucide-react';
+import { Play, ChevronDown, Video, Sparkles, ChevronRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { MosaicCardFlip } from './MosaicCardFlip';
 import { ParticleBackground } from './ParticleBackground';
+import { DiamondText } from './DiamondText';
 
 const BG_IMAGES = [
   'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=85',
@@ -15,18 +16,58 @@ const BG_IMAGES = [
 export const Hero: React.FC = () => {
   const [currentKeywordIndex, setCurrentKeywordIndex] = useState(0);
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
+  const [currentVideoType, setCurrentVideoType] = useState<'hero' | 'youtube'>('hero');
   const [windowWidth, setWindowWidth] = useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 1200
   );
   const heroRef = useRef<HTMLElement>(null);
-
   const containerRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Ensure hero video plays when switched back to 'hero'
+  useEffect(() => {
+    if (currentVideoType === 'hero' && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  }, [currentVideoType]);
+
+  // YouTube message listener and fallback timer for video sequence loop
+  useEffect(() => {
+    let timer: NodeJS.Timeout | null = null;
+
+    if (currentVideoType === 'youtube') {
+      // Fallback timer: YouTube nzSjVbxNrnc video duration ~165 sec
+      timer = setTimeout(() => {
+        setCurrentVideoType('hero');
+      }, 165000);
+
+      const handleMessage = (event: MessageEvent) => {
+        try {
+          const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+          if (data && (data.event === 'onStateChange' || data.info === 0)) {
+            if (data.info === 0 || data.data === 0) {
+              setCurrentVideoType('hero');
+            }
+          }
+        } catch {
+          // ignore parsing errors from other postMessages
+        }
+      };
+
+      window.addEventListener('message', handleMessage);
+      return () => {
+        if (timer) clearTimeout(timer);
+        window.removeEventListener('message', handleMessage);
+      };
+    }
+  }, [currentVideoType]);
 
   // Dynamically calculate staggerDelay and grid density for optimal mobile performance & FPS
   const isMobile = windowWidth < 640;
@@ -96,18 +137,29 @@ export const Hero: React.FC = () => {
           cols={gridCols}
         />
 
-        {/* Background Video Loop Overlay using whomedia_hero.mp4 */}
+        {/* Background Video Sequential Loop Overlay (Hero MP4 <-> YouTube nzSjVbxNrnc) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <video
-            className="w-full h-full object-cover absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0 opacity-40 mix-blend-screen"
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-hidden="true"
-          >
-            <source src="https://raw.githubusercontent.com/whomedia01/whomedia4/main/whomedia_hero.mp4" type="video/mp4" />
-          </video>
+          {currentVideoType === 'hero' ? (
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0 opacity-40 mix-blend-screen"
+              autoPlay
+              muted
+              playsInline
+              aria-hidden="true"
+              onEnded={() => setCurrentVideoType('youtube')}
+            >
+              <source src="https://raw.githubusercontent.com/whomedia01/whomedia4/main/whomedia_hero.mp4" type="video/mp4" />
+            </video>
+          ) : (
+            <iframe
+              ref={iframeRef}
+              className="w-[150%] h-[150%] max-w-none object-cover absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0 opacity-40 mix-blend-screen scale-125"
+              src="https://www.youtube.com/embed/nzSjVbxNrnc?enablejsapi=1&autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&loop=0"
+              title="HOOMEDIA Hero Youtube Video"
+              allow="autoplay; encrypted-media"
+            />
+          )}
         </div>
       </motion.div>
 
@@ -126,8 +178,17 @@ export const Hero: React.FC = () => {
         <div className="text-center max-w-4xl mx-auto space-y-4 sm:space-y-6 md:space-y-7 w-full my-auto">
           
           {/* Main Title & Dynamic Keyword Subheading */}
-          <div className="space-y-2.5 sm:space-y-4">
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.25] sm:leading-tight break-keep">
+          <div className="space-y-3 sm:space-y-4 flex flex-col items-center">
+            
+            {/* Diamond Effect Brand Slogan Banner */}
+            <DiamondText 
+              text="후미디어" 
+              slogan="스마트한 교육과 미디어를 완성하는 전문가 그룹"
+              size="lg" 
+              showBadge={true} 
+            />
+
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.25] sm:leading-tight break-keep pt-1">
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 font-black mb-1">
                 이러닝 개발 · 영상 제작 · 홍보 마케팅
               </span>
@@ -136,7 +197,39 @@ export const Hero: React.FC = () => {
               </span>
             </h1>
 
-            <p className="text-slate-200 text-xs sm:text-base md:text-lg font-medium leading-relaxed max-w-xl mx-auto px-2 break-keep">
+            {/* 3 Core Business Pillars Pill Badges */}
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-2">
+              <a 
+                href="#business" 
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400/60 text-slate-100 text-xs sm:text-sm font-bold shadow-md hover:shadow-cyan-500/20 transition-all flex items-center gap-1.5 backdrop-blur-md group"
+              >
+                <span className="text-cyan-400 group-hover:scale-110 transition-transform font-black">1.</span>
+                <span>이러닝 콘텐츠 개발</span>
+              </a>
+              <a 
+                href="#business" 
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400/60 text-slate-100 text-xs sm:text-sm font-bold shadow-md hover:shadow-cyan-500/20 transition-all flex items-center gap-1.5 backdrop-blur-md group"
+              >
+                <span className="text-cyan-400 group-hover:scale-110 transition-transform font-black">2.</span>
+                <span>영상 제작·마케팅</span>
+              </a>
+              <a 
+                href="#business" 
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400/60 text-slate-100 text-xs sm:text-sm font-bold shadow-md hover:shadow-cyan-500/20 transition-all flex items-center gap-1.5 backdrop-blur-md group"
+              >
+                <span className="text-cyan-400 group-hover:scale-110 transition-transform font-black">3.</span>
+                <span>오프라인 교육</span>
+              </a>
+              <a
+                href="#business"
+                className="p-1.5 sm:p-2 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white hover:border-cyan-400 transition-all shadow-md backdrop-blur-md"
+                aria-label="사업영역으로 이동"
+              >
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
+              </a>
+            </div>
+
+            <p className="text-slate-200 text-xs sm:text-base md:text-lg font-medium leading-relaxed max-w-xl mx-auto px-2 break-keep pt-1">
               기획부터 제작·마케팅까지 원스톱으로, 귀사의 프로젝트를 완벽하게 이끕니다.
             </p>
 
